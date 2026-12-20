@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUp, BookOpen } from 'lucide-react';
 import { ALBUM_CONFIG } from '../data/albumConfig';
+import backgroundFlower from '../../background_flower.png';
 
 interface FooterProps {
   onOpenPrintedAlbum?: () => void;
@@ -21,7 +22,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPrintedAlbum }) => {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[#10100F] bg-cover bg-center bg-no-repeat opacity-90 sm:bg-[length:100%_100%]"
         style={{
-          backgroundImage: "url('/background_flower.png')",
+          backgroundImage: `url(${backgroundFlower})`,
         }}
       />
       {/* Subtle dark center veil for crisp typography */}
