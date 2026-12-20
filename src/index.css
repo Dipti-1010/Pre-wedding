@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #10100F;
+  --color-cinema: #171614;
+  --color-ivory: #F7F3ED;
+  --color-warm-white: #FCFAF7;
+  --color-champagne: #D8C1A0;
+  --color-muted-gold: #B69A72;
+  --color-charcoal: #252321;
+  --color-soft-beige: #EAE1D6;
+
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-display: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", "Manrope", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #10100F;
+    color: #F7F3ED;
+    font-family: "DM Sans", "Manrope", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #10100F;
+    color: #F7F3ED;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  }
+}
+
+/* Subtle cinema 35mm film grain overlay */
+.film-grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 65;
+  opacity: 0.032;
+  background-image: radial-gradient(rgba(216, 193, 160, 0.7) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+/* Slow, silky Ken Burns drift for full-screen hero */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1.0) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.075) translate3d(-0.7%, -0.4%, 0);
+  }
+  100% {
+    transform: scale(1.0) translate3d(0, 0, 0);
+  }
+}
+
+.hero-ken-burns {
+  animation: kenBurnsSlow 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Cinematic slow drifting light beam / volumetric leak */
+@keyframes lightBeamDrift {
+  0% {
+    transform: translate3d(-18%, -6%, 0) rotate(-18deg) scale(1);
+    opacity: 0.14;
+  }
+  50% {
+    transform: translate3d(14%, 4%, 0) rotate(-14deg) scale(1.08);
+    opacity: 0.24;
+  }
+  100% {
+    transform: translate3d(-18%, -6%, 0) rotate(-18deg) scale(1);
+    opacity: 0.14;
+  }
+}
+
+.light-beam-drift {
+  animation: lightBeamDrift 20s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Slow ambient glow pulse */
+@keyframes glowPulseSlow {
+  0%, 100% {
+    opacity: 0.16;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.28;
+    transform: scale(1.06);
+  }
+}
+
+.glow-pulse-slow {
+  animation: glowPulseSlow 12s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Delicate vertical scroll line indicator */
+@keyframes scrollPulse {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0;
+  }
+  40% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 1;
+  }
+  80% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0;
+  }
+}
+
+.scroll-line-anim {
+  animation: scrollPulse 2.6s ease-in-out infinite;
+}
+
+/* Subtle SVG curve shimmer */
+@keyframes pathFloat {
+  0%, 100% {
+    stroke-dashoffset: 0;
+    opacity: 0.22;
+  }
+  50% {
+    stroke-dashoffset: 48;
+    opacity: 0.36;
+  }
+}
+
+.svg-curve-flow {
+  stroke-dasharray: 12 10;
+  animation: pathFloat 18s linear infinite;
+}
+
+/* Hide scrollbars cleanly */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Progressive image skeleton for dark cinema surfaces */
+.img-skeleton-dark {
+  background: linear-gradient(110deg, #211F1C 8%, #2C2925 18%, #211F1C 33%);
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.8s ease-in-out infinite;
+}
+
+/* Progressive image skeleton for light ivory surfaces */
+.img-skeleton {
+  background: linear-gradient(110deg, #EAE1D6 8%, #F2ECE3 18%, #EAE1D6 33%);
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.8s ease-in-out infinite;
+}
+
+@keyframes skeletonShimmer {
+  to {
+    background-position-x: -200%;
+  }
+}
+
+/* Disable custom cursor cleanly when active on fine-pointer desktop */
+@media (hover: hover) and (pointer: fine) {
+  .has-cinema-cursor {
+    cursor: none;
+  }
+  .has-cinema-cursor a,
+  .has-cinema-cursor button,
+  .has-cinema-cursor [role="button"] {
+    cursor: none;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-ken-burns,
+  .light-beam-drift,
+  .glow-pulse-slow,
+  .scroll-line-anim,
+  .svg-curve-flow,
+  .img-skeleton,
+  .img-skeleton-dark {
+    animation: none !important;
+  }
+}
+
+/* Clean coffee-table album printing / Save as PDF */
+@media print {
+  .film-grain::after {
+    display: none !important;
+  }
+  .print-page {
+    break-after: page;
+    page-break-after: always;
+    box-shadow: none !important;
+    min-height: 92vh !important;
+    border: none !important;
+  }
+}

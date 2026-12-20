@@ -1,0 +1,464 @@
+{
+  "totalDiscovered": 340,
+  "totalIncluded": 340,
+  "exactDuplicates": 0,
+  "nearDuplicates": 75,
+  "totalDuplicates": 75,
+  "editedDerivativesGenerated": 1020,
+  "chapterCount": 8,
+  "brokenPaths": 0,
+  "errors": [],
+  "processingSeconds": 1429.7,
+  "duplicatePairs": [
+    {
+      "type": "near",
+      "filename": "0E3A1739.JPG",
+      "duplicateOf": "0E3A1736.JPG",
+      "distance": 4
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1742.JPG",
+      "duplicateOf": "0E3A1740.JPG",
+      "distance": 2
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1744.JPG",
+      "duplicateOf": "0E3A1743.JPG",
+      "distance": 3
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1753.JPG",
+      "duplicateOf": "0E3A1752.JPG",
+      "distance": 3
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1765.JPG",
+      "duplicateOf": "0E3A1764.JPG",
+      "distance": 5
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1776.JPG",
+      "duplicateOf": "0E3A1774.JPG",
+      "distance": 5
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1778.JPG",
+      "duplicateOf": "0E3A1777.JPG",
+      "distance": 4
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1779.JPG",
+      "duplicateOf": "0E3A1777.JPG",
+      "distance": 5
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1785.JPG",
+      "duplicateOf": "0E3A1784.JPG",
+      "distance": 1
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1786.JPG",
+      "duplicateOf": "0E3A1784.JPG",
+      "distance": 2
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1790.JPG",
+      "duplicateOf": "0E3A1789.JPG",
+      "distance": 2
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1800.JPG",
+      "duplicateOf": "0E3A1799.JPG",
+      "distance": 2
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1804.JPG",
+      "duplicateOf": "0E3A1803.JPG",
+      "distance": 3
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1816.JPG",
+      "duplicateOf": "0E3A1814.JPG",
+      "distance": 5
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1821.JPG",
+      "duplicateOf": "0E3A1820.JPG",
+      "distance": 4
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1825.JPG",
+      "duplicateOf": "0E3A1824.JPG",
+      "distance": 2
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1833.JPG",
+      "duplicateOf": "0E3A1832.JPG",
+      "distance": 4
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1854.JPG",
+      "duplicateOf": "0E3A1853.JPG",
+      "distance": 2
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1858.JPG",
+      "duplicateOf": "0E3A1857.JPG",
+      "distance": 2
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1859.JPG",
+      "duplicateOf": "0E3A1857.JPG",
+      "distance": 3
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1860.JPG",
+      "duplicateOf": "0E3A1857.JPG",
+      "distance": 5
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1861.JPG",
+      "duplicateOf": "0E3A1857.JPG",
+      "distance": 2
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1862.JPG",
+      "duplicateOf": "0E3A1857.JPG",
+      "distance": 5
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1866.JPG",
+      "duplicateOf": "0E3A1865.JPG",
+      "distance": 4
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1874.JPG",
+      "duplicateOf": "0E3A1873.JPG",
+      "distance": 3
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1889.JPG",
+      "duplicateOf": "0E3A1887.JPG",
+      "distance": 5
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1897.JPG",
+      "duplicateOf": "0E3A1896.JPG",
+      "distance": 4
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1900.JPG",
+      "duplicateOf": "0E3A1899.JPG",
+      "distance": 4
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1902.JPG",
+      "duplicateOf": "0E3A1901.JPG",
+      "distance": 4
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1904.JPG",
+      "duplicateOf": "0E3A1901.JPG",
+      "distance": 4
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1905.JPG",
+      "duplicateOf": "0E3A1901.JPG",
+      "distance": 2
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1913.JPG",
+      "duplicateOf": "0E3A1912.JPG",
+      "distance": 4
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1923.JPG",
+      "duplicateOf": "0E3A1922.JPG",
+      "distance": 4
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1936.JPG",
+      "duplicateOf": "0E3A1935.JPG",
+      "distance": 4
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1941.JPG",
+      "duplicateOf": "0E3A1940.JPG",
+      "distance": 2
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1943.JPG",
+      "duplicateOf": "0E3A1942.JPG",
+      "distance": 4
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1945.JPG",
+      "duplicateOf": "0E3A1944.JPG",
+      "distance": 1
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1950.JPG",
+      "duplicateOf": "0E3A1949.JPG",
+      "distance": 2
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1954.JPG",
+      "duplicateOf": "0E3A1953.JPG",
+      "distance": 3
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1956.JPG",
+      "duplicateOf": "0E3A1955.JPG",
+      "distance": 1
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1983.JPG",
+      "duplicateOf": "0E3A1982.JPG",
+      "distance": 4
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1986.JPG",
+      "duplicateOf": "0E3A1985.JPG",
+      "distance": 2
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1988.JPG",
+      "duplicateOf": "0E3A1987.JPG",
+      "distance": 0
+    },
+    {
+      "type": "near",
+      "filename": "0E3A1992.JPG",
+      "duplicateOf": "0E3A1991.JPG",
+      "distance": 3
+    },
+    {
+      "type": "near",
+      "filename": "0E3A2003.JPG",
+      "duplicateOf": "0E3A2002.JPG",
+      "distance": 5
+    },
+    {
+      "type": "near",
+      "filename": "0E3A2012.JPG",
+      "duplicateOf": "0E3A2011.JPG",
+      "distance": 2
+    },
+    {
+      "type": "near",
+      "filename": "0E3A2015.JPG",
+      "duplicateOf": "0E3A2014.JPG",
+      "distance": 3
+    },
+    {
+      "type": "near",
+      "filename": "0E3A2018.JPG",
+      "duplicateOf": "0E3A2017.JPG",
+      "distance": 4
+    },
+    {
+      "type": "near",
+      "filename": "0E3A2019.JPG",
+      "duplicateOf": "0E3A2017.JPG",
+      "distance": 4
+    },
+    {
+      "type": "near",
+      "filename": "0E3A2020.JPG",
+      "duplicateOf": "0E3A2017.JPG",
+      "distance": 5
+    },
+    {
+      "type": "near",
+      "filename": "_KUN9638.JPG",
+      "duplicateOf": "_KUN9637.JPG",
+      "distance": 3
+    },
+    {
+      "type": "near",
+      "filename": "_KUN9641.JPG",
+      "duplicateOf": "_KUN9640.JPG",
+      "distance": 2
+    },
+    {
+      "type": "near",
+      "filename": "_KUN9642.JPG",
+      "duplicateOf": "_KUN9640.JPG",
+      "distance": 4
+    },
+    {
+      "type": "near",
+      "filename": "_KUN9643.JPG",
+      "duplicateOf": "_KUN9640.JPG",
+      "distance": 4
+    },
+    {
+      "type": "near",
+      "filename": "_KUN9644.JPG",
+      "duplicateOf": "_KUN9640.JPG",
+      "distance": 2
+    },
+    {
+      "type": "near",
+      "filename": "_KUN9668.JPG",
+      "duplicateOf": "_KUN9667.JPG",
+      "distance": 4
+    },
+    {
+      "type": "near",
+      "filename": "_KUN9669.JPG",
+      "duplicateOf": "_KUN9667.JPG",
+      "distance": 4
+    },
+    {
+      "type": "near",
+      "filename": "_KUN9685.JPG",
+      "duplicateOf": "_KUN9684.JPG",
+      "distance": 5
+    },
+    {
+      "type": "near",
+      "filename": "_KUN9689.JPG",
+      "duplicateOf": "_KUN9688.JPG",
+      "distance": 2
+    },
+    {
+      "type": "near",
+      "filename": "_KUN9690.JPG",
+      "duplicateOf": "_KUN9687.JPG",
+      "distance": 3
+    },
+    {
+      "type": "near",
+      "filename": "_KUN9759.JPG",
+      "duplicateOf": "_KUN9758.JPG",
+      "distance": 1
+    },
+    {
+      "type": "near",
+      "filename": "_KUN9760.JPG",
+      "duplicateOf": "_KUN9758.JPG",
+      "distance": 5
+    },
+    {
+      "type": "near",
+      "filename": "_KUN9777.JPG",
+      "duplicateOf": "_KUN9776.JPG",
+      "distance": 3
+    },
+    {
+      "type": "near",
+      "filename": "_KUN9779.JPG",
+      "duplicateOf": "_KUN9778.JPG",
+      "distance": 5
+    },
+    {
+      "type": "near",
+      "filename": "_KUN9782.JPG",
+      "duplicateOf": "_KUN9781.JPG",
+      "distance": 3
+    },
+    {
+      "type": "near",
+      "filename": "_KUN9927.JPG",
+      "duplicateOf": "_KUN9926.JPG",
+      "distance": 2
+    },
+    {
+      "type": "near",
+      "filename": "_KUN9931.JPG",
+      "duplicateOf": "_KUN9930.JPG",
+      "distance": 5
+    },
+    {
+      "type": "near",
+      "filename": "_KUN9936.JPG",
+      "duplicateOf": "_KUN9935.JPG",
+      "distance": 2
+    },
+    {
+      "type": "near",
+      "filename": "_KUN9938.JPG",
+      "duplicateOf": "_KUN9937.JPG",
+      "distance": 4
+    },
+    {
+      "type": "near",
+      "filename": "_KUN9939.JPG",
+      "duplicateOf": "_KUN9937.JPG",
+      "distance": 4
+    },
+    {
+      "type": "near",
+      "filename": "_KUN9940.JPG",
+      "duplicateOf": "_KUN9937.JPG",
+      "distance": 2
+    },
+    {
+      "type": "near",
+      "filename": "_KUN9941.JPG",
+      "duplicateOf": "_KUN9937.JPG",
+      "distance": 5
+    },
+    {
+      "type": "near",
+      "filename": "_KUN9944.JPG",
+      "duplicateOf": "_KUN9943.JPG",
+      "distance": 2
+    },
+    {
+      "type": "near",
+      "filename": "_KUN9945.JPG",
+      "duplicateOf": "_KUN9943.JPG",
+      "distance": 3
+    },
+    {
+      "type": "near",
+      "filename": "_KUN9949.JPG",
+      "duplicateOf": "_KUN9947.JPG",
+      "distance": 1
+    }
+  ]
+}

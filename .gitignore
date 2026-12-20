@@ -1,0 +1,21 @@
+# Dependencies & build output
+node_modules/
+dist/
+.vite/
+
+# Original raw photographs (do not push multi-GB raw files to GitHub)
+Preewedding/
+
+# Local Python cache
+__pycache__/
+*.pyc
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
+.env.*
+!.env.example

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "the-beginning",
+    "order": 1,
+    "title": "The Beginning",
+    "subtitle": "Quiet mornings by still water and the first soft light of day.",
+    "layout": "editorial",
+    "count": 66,
+    "coverId": "plate-288",
+    "coverThumbnail": "/thumbnails/_kun9684.webp",
+    "coverOptimized": "/optimized/_kun9684.webp",
+    "coverAlt": "Pre-wedding photograph by still water in soft morning light (landscape, plate 288)"
+  },
+  {
+    "id": "the-portraits",
+    "order": 2,
+    "title": "The Portraits",
+    "subtitle": "Graceful stances, quiet glances, and timeless silhouettes framed in stone.",
+    "layout": "asymmetric",
+    "count": 49,
+    "coverId": "plate-093",
+    "coverThumbnail": "/thumbnails/0e3a1835.webp",
+    "coverOptimized": "/optimized/0e3a1835.webp",
+    "coverAlt": "Editorial pre-wedding portrait framed by carved sandstone arches (portrait, plate 093)"
+  },
+  {
+    "id": "lost-in-love",
+    "order": 3,
+    "title": "Lost in Love",
+    "subtitle": "Close-up warmth and unhurried stillness where the world fades softly away.",
+    "layout": "triptych",
+    "count": 32,
+    "coverId": "plate-109",
+    "coverThumbnail": "/thumbnails/0e3a1857.webp",
+    "coverOptimized": "/optimized/0e3a1857.webp",
+    "coverAlt": "Intimate romantic pre-wedding moment in natural daylight (landscape, plate 109)"
+  },
+  {
+    "id": "beautiful-details",
+    "order": 4,
+    "title": "Beautiful Details",
+    "subtitle": "Handwoven textures, sculpted arches, and delicate symmetry.",
+    "layout": "editorial",
+    "count": 31,
+    "coverId": "plate-142",
+    "coverThumbnail": "/thumbnails/0e3a1895.webp",
+    "coverOptimized": "/optimized/0e3a1895.webp",
+    "coverAlt": "Pre-wedding composition highlighting traditional attire and delicate architecture (portrait, plate 142)"
+  },
+  {
+    "id": "the-candid-moments",
+    "order": 5,
+    "title": "The Candid Moments",
+    "subtitle": "Painted courtyards, effortless smiles, and frames filled with laughter.",
+    "layout": "masonry",
+    "count": 48,
+    "coverId": "plate-190",
+    "coverThumbnail": "/thumbnails/0e3a1950.webp",
+    "coverOptimized": "/optimized/0e3a1950.webp",
+    "coverAlt": "Candid pre-wedding photograph inside a patterned courtyard (portrait, plate 190)"
+  },
+  {
+    "id": "together-forever",
+    "order": 6,
+    "title": "Together Forever",
+    "subtitle": "Grand architectural frames and promises held in quiet harmony.",
+    "layout": "cinematic",
+    "count": 23,
+    "coverId": "plate-311",
+    "coverThumbnail": "/thumbnails/_kun9790.webp",
+    "coverOptimized": "/optimized/_kun9790.webp",
+    "coverAlt": "Couple portrait before grand heritage architecture under clear skies (landscape, plate 311)"
+  },
+  {
+    "id": "the-cinematic-frames",
+    "order": 7,
+    "title": "The Cinematic Frames",
+    "subtitle": "Warm golden light beneath curving evening arches and soft night skies.",
+    "layout": "asymmetric",
+    "count": 68,
+    "coverId": "plate-243",
+    "coverThumbnail": "/thumbnails/0e3a2015.webp",
+    "coverOptimized": "/optimized/0e3a2015.webp",
+    "coverAlt": "Evening pre-wedding portrait beneath warm golden fairy lights (portrait, plate 243)"
+  },
+  {
+    "id": "timeless-memories",
+    "order": 8,
+    "title": "Timeless Memories",
+    "subtitle": "The final glow of evening \u2014 gentle embraces made to last a lifetime.",
+    "layout": "editorial",
+    "count": 23,
+    "coverId": "plate-323",
+    "coverThumbnail": "/thumbnails/_kun9930.webp",
+    "coverOptimized": "/optimized/_kun9930.webp",
+    "coverAlt": "Romantic night pre-wedding moment glowing in soft lantern light (portrait, plate 323)"
+  }
+]
