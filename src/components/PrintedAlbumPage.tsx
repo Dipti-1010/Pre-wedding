@@ -11,7 +11,7 @@ import {
 import { ALBUM_CONFIG } from '../data/albumConfig';
 import { buildPrintedAlbumPages, type PrintedAlbumPageDef } from '../data/printedAlbumPages';
 import type { PhotoRecord } from '../types/album';
-import { getRotatedImgStyle, isPhotoQuarterTurned } from '../utils/imageOrientation';
+import { getRotatedImgStyle, handleImgFallback, isPhotoQuarterTurned } from '../utils/imageOrientation';
 
 interface PrintedAlbumPageProps {
   allPhotos: PhotoRecord[];
@@ -87,7 +87,7 @@ interface RoyalFrameProps {
 
 const RoyalFrame: React.FC<RoyalFrameProps> = ({
   photo,
-  highRes = false,
+  highRes: _highRes = false,
   aspectClass = 'aspect-[3/4]',
   roundedClass = '',
   className = '',
@@ -108,10 +108,11 @@ const RoyalFrame: React.FC<RoyalFrameProps> = ({
     >
       <div className={`relative w-full overflow-hidden bg-[#10100F] ${aspectClass} ${roundedClass}`}>
         <img
-          src={highRes ? photo.editedPath : photo.optimizedPath}
+          src={photo.optimizedPath}
           alt={photo.alt}
           loading="lazy"
           style={rotatedStyle}
+          onError={(e) => handleImgFallback(e, photo.thumbnailPath)}
           className={`h-full w-full ${
             isQuarter ? 'object-contain' : 'object-cover'
           } transition-transform duration-[1100ms] ease-out ${
@@ -218,8 +219,9 @@ const PageSheet: React.FC<PageSheetProps> = ({
           <div className="relative flex min-h-[76vh] w-full flex-col justify-between overflow-hidden p-4 md:p-8">
             {page.photos[0] && (
               <img
-                src={page.photos[0].editedPath}
+                src={page.photos[0].optimizedPath}
                 alt={page.photos[0].alt}
+                onError={(e) => handleImgFallback(e, page.photos[0].thumbnailPath)}
                 className="absolute inset-0 h-full w-full object-cover object-[50%_55%]"
               />
             )}

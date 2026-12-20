@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import type { PhotoRecord } from '../types/album';
 import {
   getRotatedImgStyle,
@@ -12,7 +12,6 @@ interface MasonryTileProps {
 }
 
 const MasonryTile: React.FC<MasonryTileProps> = ({ photo, onInspect }) => {
-  const [loaded, setLoaded] = useState(false);
   const rotatedStyle = getRotatedImgStyle(photo);
   const isQuarterRotated = isPhotoQuarterTurned(photo.filename);
 
@@ -21,10 +20,10 @@ const MasonryTile: React.FC<MasonryTileProps> = ({ photo, onInspect }) => {
       type="button"
       onClick={() => onInspect(photo)}
       data-cursor="View"
-      className="group relative mb-4 block w-full break-inside-avoid overflow-hidden border border-[#F7F3ED]/8 bg-[#10100F] text-left transition-colors duration-300 hover:border-[#D8C1A0]/45 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D8C1A0] md:mb-6"
+      className="group relative mb-4 block w-full break-inside-avoid overflow-hidden border border-[#F7F3ED]/8 bg-[#1A1816] text-left transition-colors duration-300 hover:border-[#D8C1A0]/45 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D8C1A0] md:mb-6"
     >
       <div
-        className={`relative w-full overflow-hidden ${!loaded ? 'img-skeleton-dark' : ''}`}
+        className="relative w-full overflow-hidden bg-[#1A1816]"
         style={{ aspectRatio: getVisualAspectRatio(photo) }}
       >
         <img
@@ -33,12 +32,11 @@ const MasonryTile: React.FC<MasonryTileProps> = ({ photo, onInspect }) => {
           loading="lazy"
           decoding="async"
           style={rotatedStyle}
-          onLoad={() => setLoaded(true)}
-          className={`h-full w-full ${
+          className={`h-full w-full opacity-100 ${
             isQuarterRotated ? 'object-contain' : 'object-cover'
-          } transition-all duration-700 ease-out ${
+          } transition-transform duration-700 ease-out ${
             rotatedStyle ? '' : 'group-hover:scale-[1.04]'
-          } ${loaded ? 'opacity-100' : 'opacity-0'}`}
+          }`}
         />
         <div className="pointer-events-none absolute inset-0 bg-[#10100F]/0 transition-colors duration-300 group-hover:bg-[#10100F]/22" />
         <div className="pointer-events-none absolute bottom-3 left-3 flex items-center gap-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100">

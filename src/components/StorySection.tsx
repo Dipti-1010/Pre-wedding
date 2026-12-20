@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { ALBUM_CONFIG } from '../data/albumConfig';
 import type { PhotoRecord } from '../types/album';
 import { ClipReveal, SplitHeadline } from './CinematicPrimitives';
+import { handleImgFallback } from '../utils/imageOrientation';
 
 interface StorySectionProps {
   photo?: PhotoRecord;
@@ -153,6 +154,7 @@ export const StorySection: React.FC<StorySectionProps> = ({
                         src={photo.optimizedPath}
                         alt={photo.alt}
                         loading="lazy"
+                        onError={(e) => handleImgFallback(e, photo.thumbnailPath)}
                         className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
                       />
                     </div>

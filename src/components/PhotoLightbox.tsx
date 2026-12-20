@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Info, Maximize2, Minimize2, X } from 'lucide-react';
 import { getChapterById } from '../data/chapters';
-import { getPhotoRotationDeg } from '../utils/imageOrientation';
+import { getPhotoRotationDeg, handleImgFallback } from '../utils/imageOrientation';
 import type { PhotoRecord } from '../types/album';
 
 interface PhotoLightboxProps {
@@ -120,8 +120,9 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
             <AnimatePresence mode="wait">
               <motion.img
                 key={photo.id}
-                src={zoomed ? photo.editedPath : photo.optimizedPath}
+                src={photo.optimizedPath}
                 alt={photo.alt}
+                onError={(e) => handleImgFallback(e, photo.thumbnailPath)}
                 initial={{ opacity: 0, scale: 0.985, rotate: getPhotoRotationDeg(photo.filename) }}
                 animate={{
                   opacity: 1,

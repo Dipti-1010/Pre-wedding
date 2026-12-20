@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { ALBUM_CONFIG } from '../data/albumConfig';
 import type { PhotoRecord } from '../types/album';
 import { SplitHeadline } from './CinematicPrimitives';
+import { handleImgFallback } from '../utils/imageOrientation';
 
 interface FinalSectionProps {
   photo?: PhotoRecord;
@@ -37,9 +38,10 @@ export const FinalSection: React.FC<FinalSectionProps> = ({ photo, onInspect }) 
           aria-label="Inspect closing photograph full screen"
         >
           <img
-            src={photo.editedPath}
+            src={photo.optimizedPath}
             alt={photo.alt}
             loading="lazy"
+            onError={(e) => handleImgFallback(e, photo.thumbnailPath)}
             className="h-full w-full object-cover object-center"
           />
         </motion.button>

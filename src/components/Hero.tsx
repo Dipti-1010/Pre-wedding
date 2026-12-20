@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { ALBUM_CONFIG } from '../data/albumConfig';
 import type { PhotoRecord } from '../types/album';
 import { SplitHeadline } from './CinematicPrimitives';
+import { handleImgFallback } from '../utils/imageOrientation';
 
 interface HeroProps {
   photo?: PhotoRecord;
@@ -41,10 +42,11 @@ export const Hero: React.FC<HeroProps> = ({ photo, onInspect }) => {
           aria-label="View hero photograph full screen"
         >
           <img
-            src={photo.editedPath}
+            src={photo.optimizedPath}
             alt={photo.alt}
             fetchPriority="high"
             decoding="async"
+            onError={(e) => handleImgFallback(e, photo.thumbnailPath)}
             className="hero-ken-burns h-full w-full object-cover object-[50%_58%]"
           />
         </motion.button>

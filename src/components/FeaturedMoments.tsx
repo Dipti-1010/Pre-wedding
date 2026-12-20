@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { ALBUM_CONFIG } from '../data/albumConfig';
 import type { PhotoRecord } from '../types/album';
 import { ClipReveal, SplitHeadline } from './CinematicPrimitives';
-import { getRotatedImgStyle, isPhotoQuarterTurned } from '../utils/imageOrientation';
+import { getRotatedImgStyle, handleImgFallback, isPhotoQuarterTurned } from '../utils/imageOrientation';
 
 interface FeaturedMomentsProps {
   photos: PhotoRecord[];
@@ -134,9 +134,10 @@ export const FeaturedMoments: React.FC<FeaturedMomentsProps> = ({ photos, onInsp
                   >
                     <div className={`${ratioClass} w-full overflow-hidden`}>
                       <img
-                        src={photo.editedPath}
+                        src={photo.optimizedPath}
                         alt={photo.alt}
                         loading="lazy"
+                        onError={(e) => handleImgFallback(e, photo.thumbnailPath)}
                         className="h-full w-full object-cover transition-transform duration-[1100ms] ease-out group-hover:scale-[1.045]"
                       />
                     </div>
@@ -170,6 +171,7 @@ export const FeaturedMoments: React.FC<FeaturedMomentsProps> = ({ photos, onInsp
                   src={photo.optimizedPath}
                   alt={photo.alt}
                   loading="lazy"
+                  onError={(e) => handleImgFallback(e, photo.thumbnailPath)}
                   className="h-full w-full object-cover"
                 />
               </div>
@@ -288,9 +290,10 @@ export const FeaturedMoments: React.FC<FeaturedMomentsProps> = ({ photos, onInsp
                           >
                             <div className="aspect-[2/3] relative w-full overflow-hidden">
                               <img
-                                src={photo.editedPath}
+                                src={photo.optimizedPath}
                                 alt={photo.alt}
                                 loading="lazy"
+                                onError={(e) => handleImgFallback(e, photo.thumbnailPath)}
                                 style={rotatedStyle}
                                 className="h-full w-full object-contain transition-transform duration-[1100ms] ease-out"
                               />
@@ -402,9 +405,10 @@ export const FeaturedMoments: React.FC<FeaturedMomentsProps> = ({ photos, onInsp
                     >
                       <div className={`${ratioClass} relative w-full overflow-hidden`}>
                         <img
-                          src={pattern === 4 || pattern === 0 ? photo.editedPath : photo.optimizedPath}
+                          src={photo.optimizedPath}
                           alt={photo.alt}
                           loading="lazy"
+                          onError={(e) => handleImgFallback(e, photo.thumbnailPath)}
                           style={rotatedStyle}
                           className={`h-full w-full ${
                             isQuarterRotated ? 'object-contain' : 'object-cover'

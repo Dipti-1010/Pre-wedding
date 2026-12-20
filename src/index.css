@@ -201,10 +201,28 @@
   .glow-pulse-slow,
   .scroll-line-anim,
   .svg-curve-flow,
+  .marquee-track,
   .img-skeleton,
   .img-skeleton-dark {
     animation: none !important;
   }
+}
+
+/* Smooth continuous luxury marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+  will-change: transform;
 }
 
 /* Clean coffee-table album printing / Save as PDF */

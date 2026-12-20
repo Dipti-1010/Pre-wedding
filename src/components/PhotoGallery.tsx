@@ -9,6 +9,7 @@ import { SplitHeadline } from './CinematicPrimitives';
 import {
   getRotatedImgStyle,
   getVisualAspectRatio,
+  handleImgFallback,
   isPhotoQuarterTurned,
 } from '../utils/imageOrientation';
 
@@ -41,7 +42,6 @@ const PhotoFrame: React.FC<PhotoFrameProps> = ({
   aspectClass,
   onInspect,
 }) => {
-  const [loaded, setLoaded] = useState(false);
   const rotatedStyle = getRotatedImgStyle(photo);
   const isQuarterRotated = isPhotoQuarterTurned(photo.filename);
 
@@ -50,14 +50,14 @@ const PhotoFrame: React.FC<PhotoFrameProps> = ({
       type="button"
       onClick={() => onInspect(photo)}
       data-cursor="View"
-      initial={{ opacity: 0, clipPath: 'inset(8% 0% 0% 0%)', y: 18 }}
-      whileInView={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', y: 0 }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.78, ease: [0.22, 1, 0.36, 1] }}
-      className={`group relative block w-full overflow-hidden border border-[#F7F3ED]/8 bg-[#10100F] text-left transition-colors duration-300 hover:border-[#D8C1A0]/45 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D8C1A0] ${className}`}
+      initial={{ opacity: 0.92, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 'some' }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      className={`group relative block w-full overflow-hidden border border-[#F7F3ED]/8 bg-[#1A1816] text-left transition-colors duration-300 hover:border-[#D8C1A0]/45 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D8C1A0] ${className}`}
     >
       <div
-        className={`relative w-full overflow-hidden ${aspectClass ?? ''} ${!loaded ? 'img-skeleton-dark' : ''}`}
+        className={`relative w-full overflow-hidden bg-[#1A1816] ${aspectClass ?? ''}`}
         style={aspectClass ? undefined : { aspectRatio: getVisualAspectRatio(photo) }}
       >
         <img
@@ -66,12 +66,12 @@ const PhotoFrame: React.FC<PhotoFrameProps> = ({
           loading="lazy"
           decoding="async"
           style={rotatedStyle}
-          onLoad={() => setLoaded(true)}
-          className={`h-full w-full ${
+          onError={(e) => handleImgFallback(e, photo.thumbnailPath)}
+          className={`h-full w-full opacity-100 ${
             isQuarterRotated ? 'object-contain' : 'object-cover'
-          } transition-all duration-[950ms] ease-out ${
+          } transition-transform duration-[950ms] ease-out ${
             rotatedStyle ? '' : 'group-hover:scale-[1.035]'
-          } ${loaded ? 'opacity-100' : 'opacity-0'}`}
+          }`}
         />
         <div className="pointer-events-none absolute inset-0 bg-[#10100F]/0 transition-colors duration-300 group-hover:bg-[#10100F]/18" />
         <span className="pointer-events-none absolute bottom-3 left-3 border border-[#D8C1A0]/35 bg-[#10100F]/80 px-2.5 py-1 text-[9px] uppercase tracking-[0.22em] text-[#F7F3ED] opacity-0 transition-opacity duration-300 group-hover:opacity-100">

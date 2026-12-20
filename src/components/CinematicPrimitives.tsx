@@ -78,10 +78,10 @@ export const ClipReveal: React.FC<ClipRevealProps> = ({
 
   return (
     <motion.div
-      initial={{ clipPath: initialClip, opacity: 0.45, scale: 1.03 }}
+      initial={{ clipPath: initialClip, opacity: 0.9, scale: 1.02 }}
       whileInView={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, scale: 1 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.95, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 'some' }}
+      transition={{ duration: 0.75, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}

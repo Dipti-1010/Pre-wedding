@@ -1,5 +1,19 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, SyntheticEvent } from 'react';
 import type { PhotoRecord } from '../types/album';
+
+/**
+ * Automatically falls back to the photo's thumbnail WebP if an optimized/edited
+ * derivative is missing on disk or returns 404 in deployment.
+ */
+export function handleImgFallback(
+  e: SyntheticEvent<HTMLImageElement>,
+  fallbackSrc?: string
+): void {
+  const img = e.currentTarget;
+  if (!fallbackSrc || img.dataset.fallbackApplied === '1') return;
+  img.dataset.fallbackApplied = '1';
+  img.src = fallbackSrc;
+}
 
 /**
  * Per-image manual rotation overrides (in degrees, clockwise positive; -90 = anticlockwise).

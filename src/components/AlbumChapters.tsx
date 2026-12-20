@@ -1,9 +1,10 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import React from 'react';
+import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { ALBUM_CONFIG } from '../data/albumConfig';
 import type { ChapterRecord } from '../types/album';
 import { ClipReveal, SplitHeadline } from './CinematicPrimitives';
+import { handleImgFallback } from '../utils/imageOrientation';
 
 interface AlbumChaptersProps {
   chapters: ChapterRecord[];
@@ -16,13 +17,6 @@ export const AlbumChapters: React.FC<AlbumChaptersProps> = ({
   activeChapterId,
   onSelectChapter,
 }) => {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end start'],
-  });
-  const bgNumberX = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
-
   if (chapters.length === 0) return null;
 
   const handleSelect = (id: string) => {
@@ -36,7 +30,6 @@ export const AlbumChapters: React.FC<AlbumChaptersProps> = ({
   return (
     <section
       id="chapters"
-      ref={sectionRef}
       className="relative overflow-hidden bg-[#10100F] py-28 text-[#F7F3ED] md:py-40"
       aria-labelledby="chapters-heading"
     >
@@ -56,14 +49,20 @@ export const AlbumChapters: React.FC<AlbumChaptersProps> = ({
         />
       </svg>
 
-      {/* Drifting oversized background watermark */}
-      <motion.div
+      {/* Continuous Seamless Scrolling Marquee Title: "Eight Chapters" */}
+      <div
         aria-hidden="true"
-        style={{ x: bgNumberX }}
-        className="pointer-events-none absolute left-0 top-12 select-none whitespace-nowrap font-editorial text-[14vw] font-light uppercase leading-none tracking-[0.14em] text-[#F7F3ED]/[0.03]"
+        className="pointer-events-none absolute inset-x-0 top-6 overflow-hidden select-none"
       >
-        Eight Chapters
-      </motion.div>
+        <div className="marquee-track items-center gap-14 whitespace-nowrap font-editorial text-[14vw] font-light uppercase leading-none tracking-[0.14em] text-[#F7F3ED]/[0.055] md:text-[10vw]">
+          {Array.from({ length: 6 }).map((_, idx) => (
+            <span key={idx} className="inline-flex items-center gap-14">
+              <span>{ALBUM_CONFIG.chaptersEyebrow}</span>
+              <span className="h-3 w-3 rotate-45 border border-[#D8C1A0]/45" />
+            </span>
+          ))}
+        </div>
+      </div>
 
       <div className="relative z-10 mx-auto max-w-[1380px] px-6 md:px-12">
         {/* Heading */}
@@ -98,10 +97,10 @@ export const AlbumChapters: React.FC<AlbumChaptersProps> = ({
                 transition={{ duration: 0.8, delay: (idx % 4) * 0.06, ease: [0.22, 1, 0.36, 1] }}
                 className={`relative ${staggerClass}`}
               >
-                {/* Oversized faint serif chapter index */}
+                {/* Clearly visible editorial chapter index */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-9 right-2 z-0 select-none font-editorial text-7xl font-light leading-none text-[#D8C1A0]/16"
+                  className="pointer-events-none absolute -top-11 right-1 z-20 select-none font-editorial text-7xl font-normal leading-none tracking-[0.04em] text-[#D8C1A0]/85 drop-shadow-[0_2px_10px_rgba(16,16,15,0.85)]"
                 >
                   {String(chapter.order).padStart(2, '0')}
                 </span>
@@ -124,6 +123,7 @@ export const AlbumChapters: React.FC<AlbumChaptersProps> = ({
                         src={chapter.coverOptimized}
                         alt={chapter.coverAlt}
                         loading="lazy"
+                        onError={(e) => handleImgFallback(e, chapter.coverThumbnail)}
                         className="h-full w-full object-cover transition-transform duration-[1100ms] ease-out group-hover:scale-[1.06]"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#10100F]/80 via-[#10100F]/15 to-transparent opacity-75 transition-opacity duration-500 group-hover:opacity-90" />
