@@ -28,7 +28,7 @@ export const Hero: React.FC<HeroProps> = ({ photo, onInspect }) => {
     <section
       id="top"
       ref={containerRef}
-      className="relative flex min-h-screen w-full items-end justify-center overflow-hidden bg-[#10100F] text-[#F7F3ED]"
+      className="relative flex min-h-[100svh] w-full items-end justify-center overflow-hidden bg-[#10100F] text-[#F7F3ED]"
       aria-label="Cinematic pre-wedding hero"
     >
       {/* Background Hero Photograph with Scroll Parallax & Zoom */}

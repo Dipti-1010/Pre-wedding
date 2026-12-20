@@ -25,7 +25,7 @@ export const FinalSection: React.FC<FinalSectionProps> = ({ photo, onInspect }) 
     <section
       id="epilogue"
       ref={sectionRef}
-      className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-[#10100F] text-[#F7F3ED]"
+      className="relative flex min-h-[85svh] w-full items-center justify-center overflow-hidden bg-[#10100F] text-[#F7F3ED] md:min-h-screen"
       aria-labelledby="epilogue-heading"
     >
       {photo ? (

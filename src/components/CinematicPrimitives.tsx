@@ -65,23 +65,13 @@ export const ClipReveal: React.FC<ClipRevealProps> = ({
   children,
   className = '',
   delay = 0,
-  direction = 'up',
 }) => {
-  const initialClip =
-    direction === 'up'
-      ? 'inset(12% 0% 0% 0%)'
-      : direction === 'left'
-        ? 'inset(0% 12% 0% 0%)'
-        : direction === 'right'
-          ? 'inset(0% 0% 0% 12%)'
-          : 'inset(6% 6% 6% 6%)';
-
   return (
     <motion.div
-      initial={{ clipPath: initialClip, opacity: 0.9, scale: 1.02 }}
-      whileInView={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, scale: 1 }}
+      initial={{ opacity: 0.96, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 'some' }}
-      transition={{ duration: 0.75, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}

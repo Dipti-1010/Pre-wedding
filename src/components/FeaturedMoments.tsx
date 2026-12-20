@@ -185,7 +185,7 @@ export const FeaturedMoments: React.FC<FeaturedMomentsProps> = ({ photos, onInsp
                 <img
                   src={photo.optimizedPath}
                   alt={photo.alt}
-                  loading="lazy"
+                  loading="eager"
                   onError={(e) => handleImgFallback(e, photo.thumbnailPath)}
                   className="h-full w-full object-cover"
                 />

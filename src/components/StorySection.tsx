@@ -167,14 +167,15 @@ export const StorySection: React.FC<StorySectionProps> = ({
                     style={{ y: insetY, rotate: insetRotate }}
                     onClick={() => onInspect?.(secondaryPhoto)}
                     data-cursor="View"
-                    className="group absolute -bottom-10 -left-6 hidden w-[42%] overflow-hidden border-[8px] border-[#F7F3ED] bg-[#EAE1D6] shadow-[0_28px_60px_-24px_rgba(23,22,20,0.42)] will-change-transform md:block"
+                    className="group mt-5 block w-full overflow-hidden border-[6px] border-[#F7F3ED] bg-[#EAE1D6] shadow-[0_24px_48px_-22px_rgba(23,22,20,0.42)] will-change-transform md:absolute md:-bottom-10 md:-left-6 md:mt-0 md:w-[42%] md:border-[8px]"
                     aria-label="Inspect inset story photograph"
                   >
                     <div className="aspect-[4/3] w-full overflow-hidden">
                       <img
                         src={secondaryPhoto.thumbnailPath}
                         alt={secondaryPhoto.alt}
-                        loading="lazy"
+                        loading="eager"
+                        onError={(e) => handleImgFallback(e, secondaryPhoto.optimizedPath)}
                         className="h-full w-full object-cover transition-transform duration-[1000ms] ease-out group-hover:scale-[1.05]"
                       />
                     </div>

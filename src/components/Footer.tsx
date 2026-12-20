@@ -16,13 +16,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPrintedAlbum }) => {
     <footer
       className="relative flex min-h-[480px] items-center justify-center overflow-hidden border-t border-[#D8C1A0]/16 bg-[#10100F] py-20 text-center text-[#F7F3ED] md:min-h-[560px] md:py-24"
     >
-      {/* Floral Footer Background Image — fitted so all four corner blooms stay visible */}
+      {/* Floral Footer Background Image — cover on mobile, exact fit on desktop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[#10100F] bg-center bg-no-repeat opacity-90"
+        className="pointer-events-none absolute inset-0 bg-[#10100F] bg-cover bg-center bg-no-repeat opacity-90 sm:bg-[length:100%_100%]"
         style={{
           backgroundImage: "url('/background_flower.png')",
-          backgroundSize: '100% 100%',
         }}
       />
       {/* Subtle dark center veil for crisp typography */}

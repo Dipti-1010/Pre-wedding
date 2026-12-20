@@ -157,6 +157,7 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
 
 /* Progressive image skeleton for dark cinema surfaces */

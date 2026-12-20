@@ -122,7 +122,7 @@ export const AlbumChapters: React.FC<AlbumChaptersProps> = ({
                       <img
                         src={chapter.coverOptimized}
                         alt={chapter.coverAlt}
-                        loading="lazy"
+                        loading="eager"
                         onError={(e) => handleImgFallback(e, chapter.coverThumbnail)}
                         className="h-full w-full object-cover transition-transform duration-[1100ms] ease-out group-hover:scale-[1.06]"
                       />
