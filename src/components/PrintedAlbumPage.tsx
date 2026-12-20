@@ -253,7 +253,7 @@ const PageSheet: React.FC<PageSheetProps> = ({
             </div>
 
             {/* Bottom 3 Overlapping Royal Cameo Insets */}
-            <div className="relative z-10 mx-auto grid w-full max-w-3xl grid-cols-3 items-end gap-4 md:gap-6">
+            <div className="relative z-10 mx-auto grid w-full max-w-3xl grid-cols-3 items-end gap-4 pb-5 md:gap-6 md:pb-8">
               <div className="translate-y-1 -rotate-2">
                 <RoyalFrame
                   photo={page.photos[1]}

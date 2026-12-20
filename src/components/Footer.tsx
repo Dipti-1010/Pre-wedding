@@ -13,8 +13,25 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPrintedAlbum }) => {
   };
 
   return (
-    <footer className="relative border-t border-[#D8C1A0]/16 bg-[#10100F] py-24 text-center text-[#F7F3ED]">
-      <div className="mx-auto flex max-w-2xl flex-col items-center px-6">
+    <footer
+      className="relative flex min-h-[480px] items-center justify-center overflow-hidden border-t border-[#D8C1A0]/16 bg-[#10100F] py-20 text-center text-[#F7F3ED] md:min-h-[560px] md:py-24"
+    >
+      {/* Floral Footer Background Image — fitted so all four corner blooms stay visible */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[#10100F] bg-center bg-no-repeat opacity-90"
+        style={{
+          backgroundImage: "url('/background_flower.png')",
+          backgroundSize: '100% 100%',
+        }}
+      />
+      {/* Subtle dark center veil for crisp typography */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#10100F]/35 via-[#10100F]/20 to-[#10100F]/45"
+      />
+
+      <div className="relative z-10 mx-auto flex max-w-2xl flex-col items-center px-6">
         <button
           type="button"
           onClick={scrollToTop}

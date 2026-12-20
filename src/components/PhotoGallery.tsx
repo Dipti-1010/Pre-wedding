@@ -6,6 +6,7 @@ import type { ChapterRecord, PhotoRecord } from '../types/album';
 import type { GalleryViewMode } from '../hooks/usePhotoGallery';
 import { MasonryGrid } from './MasonryGrid';
 import { SplitHeadline } from './CinematicPrimitives';
+import { FloralBackdrop } from './FloralBackdrop';
 import {
   getRotatedImgStyle,
   getVisualAspectRatio,
@@ -171,6 +172,9 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({
         }}
       />
 
+      {/* Animated White Jasmine & Pink Flower Botanical Backdrop */}
+      <FloralBackdrop />
+
       <div className="relative z-10 mx-auto max-w-[1400px] px-5 md:px-10 lg:px-12">
         {/* Heading */}
         <div className="mx-auto max-w-2xl text-center">
@@ -190,7 +194,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({
         </div>
 
         {/* Dark Cinema Controls Bar */}
-        <div className="sticky top-[62px] z-30 -mx-5 mt-12 border-y border-[#D8C1A0]/16 bg-[#10100F]/88 px-5 py-3.5 backdrop-blur-md md:-mx-10 md:px-10 lg:-mx-12 lg:px-12">
+        <div className="sticky top-[56px] z-30 -mx-5 mt-12 border-y border-[#D8C1A0]/16 bg-[#10100F]/92 px-5 py-3.5 backdrop-blur-md md:top-[60px] md:-mx-10 md:px-10 lg:-mx-12 lg:px-12">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             {/* Chapter Tabs */}
             <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">

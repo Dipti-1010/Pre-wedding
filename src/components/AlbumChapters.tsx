@@ -30,7 +30,7 @@ export const AlbumChapters: React.FC<AlbumChaptersProps> = ({
   return (
     <section
       id="chapters"
-      className="relative overflow-hidden bg-[#10100F] py-28 text-[#F7F3ED] md:py-40"
+      className="relative overflow-hidden bg-[#10100F] pb-28 pt-36 text-[#F7F3ED] md:pb-40 md:pt-44"
       aria-labelledby="chapters-heading"
     >
       {/* Subtle animated curved gold line */}
@@ -83,7 +83,7 @@ export const AlbumChapters: React.FC<AlbumChaptersProps> = ({
         </div>
 
         {/* Chapter Grid with Oversized Editorial Numbers */}
-        <div className="mt-16 grid grid-cols-1 gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-20 grid grid-cols-1 gap-x-8 gap-y-24 sm:grid-cols-2 md:mt-24 lg:grid-cols-4 lg:gap-y-28">
           {chapters.map((chapter, idx) => {
             const isActive = activeChapterId === chapter.id;
             const staggerClass = idx % 2 === 1 ? 'lg:mt-10' : '';
@@ -93,7 +93,7 @@ export const AlbumChapters: React.FC<AlbumChaptersProps> = ({
                 key={chapter.id}
                 initial={{ opacity: 0, y: 26 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.12 }}
+                viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 0.8, delay: (idx % 4) * 0.06, ease: [0.22, 1, 0.36, 1] }}
                 className={`relative ${staggerClass}`}
               >

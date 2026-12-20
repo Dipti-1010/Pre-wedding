@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { ALBUM_CONFIG } from '../data/albumConfig';
 import type { PhotoRecord } from '../types/album';
 import { ClipReveal, SplitHeadline } from './CinematicPrimitives';
+import { RedRoseBackdrop } from './RedRoseBackdrop';
 import { getRotatedImgStyle, handleImgFallback, isPhotoQuarterTurned } from '../utils/imageOrientation';
 
 interface FeaturedMomentsProps {
@@ -63,28 +64,42 @@ export const FeaturedMoments: React.FC<FeaturedMomentsProps> = ({ photos, onInsp
         }}
       />
 
-      {/* Section Intro */}
-      <div className="mx-auto max-w-[1380px] px-6 pb-10 pt-24 md:px-12 md:pt-32">
-        <div className="flex flex-col justify-between gap-6 border-b border-[#D8C1A0]/18 pb-10 md:flex-row md:items-end">
-          <div className="max-w-2xl">
-            <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-[#D8C1A0]">
+      {/* Section Intro with Compact Animated Velvet Red Roses Title Banner */}
+      <div className="mx-auto max-w-[1380px] px-6 pb-8 pt-14 md:px-12 md:pt-20">
+        <div className="relative flex min-h-[150px] items-center justify-center overflow-hidden border border-[#D8C1A0]/28 bg-[#10100F] px-6 py-9 text-center shadow-[0_24px_56px_-28px_rgba(0,0,0,0.7)] sm:min-h-[170px] md:min-h-[190px] md:px-12 md:py-11">
+          <RedRoseBackdrop />
+
+          {/* Delicate antique-gold inner frame */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-2.5 border border-[#D8C1A0]/25 md:inset-3.5"
+          />
+
+          {/* Centered Editorial Title Overlay */}
+          <div className="relative z-10 mx-auto max-w-2xl">
+            <p className="text-[10px] font-medium uppercase tracking-[0.34em] text-[#D8C1A0]">
               {ALBUM_CONFIG.featuredEyebrow}
             </p>
             <SplitHeadline
               text={ALBUM_CONFIG.featuredTitle}
               as="h2"
-              className="mt-3 font-editorial text-4xl font-light text-[#F7F3ED] sm:text-5xl md:text-6xl"
+              className="mt-2 font-editorial text-3xl font-light text-[#F7F3ED] sm:text-4xl md:text-5xl"
             />
+            <div className="mx-auto my-3 flex max-w-[120px] items-center justify-center gap-2.5">
+              <span className="h-px flex-1 bg-[#D8C1A0]/55" />
+              <span className="h-1.5 w-1.5 rotate-45 border border-[#D8C1A0]" />
+              <span className="h-px flex-1 bg-[#D8C1A0]/55" />
+            </div>
+            <p className="mx-auto max-w-md text-[13px] leading-relaxed text-[#F7F3ED]/78">
+              {ALBUM_CONFIG.featuredSubtitle}
+            </p>
           </div>
-          <p className="max-w-md text-[14px] leading-relaxed text-[#F7F3ED]/68">
-            {ALBUM_CONFIG.featuredSubtitle}
-          </p>
         </div>
       </div>
 
       {/* SIGNATURE HORIZONTAL ROLLER-COASTER REEL (Desktop pinned vertical→horizontal scroll) */}
       <div ref={reelContainerRef} className="relative hidden lg:block lg:h-[290vh]">
-        <div className="sticky top-0 flex h-screen w-full flex-col justify-center overflow-hidden">
+        <div className="sticky top-0 flex h-screen w-full flex-col justify-center overflow-hidden pt-14">
           {/* Drifting oversized background title */}
           <motion.div
             aria-hidden="true"
